@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import health, auth
+from app.api import health, auth, cg_api
 from config import settings
 
 app = FastAPI(
@@ -22,7 +22,8 @@ app.add_middleware(
 )
 
 app.include_router(health.router, prefix="/api", tags=["Health"])
-app.include_router(auth.router, prefix="/api", tags=["Auth"])
+app.include_router(auth.router, prefix="/auth", tags=["auth"])
+app.include_router(cg_api.router, prefix="/api", tags=["Gecko"])
 
 @app.get("/")
 async def root():

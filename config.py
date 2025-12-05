@@ -1,12 +1,10 @@
 from pydantic_settings import BaseSettings
 
-
 class Settings(BaseSettings):
-    # settings loaded from env
-
-    api_secret_key: str = "CG-ztsZzq7r2codeCZ6pwLJmiuY"
-    api_algorithm: str = "HS256"
-    api_access_token_expire_minutes: int = 30
+    # settings loaded from .env file
+    api_secret_key: str
+    api_algorithm: str
+    api_access_token_expire_minutes: int
 
     coingecko_api_url: str = "https://api.coingecko.com/api/v3"
 
@@ -17,6 +15,5 @@ class Settings(BaseSettings):
     class Config:
         env_file = ".env"
         case_sensitive = False
-
 
 settings = Settings()

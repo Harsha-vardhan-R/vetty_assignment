@@ -9,10 +9,12 @@ from pydantic import BaseModel
 
 from config import settings
 
+import os
+
 router = APIRouter()
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/token")
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/token")
 
 class Token(BaseModel):
     access_token: str
@@ -53,6 +55,7 @@ def create_access_token(data: dict, expires_delta: Optional[timedelta] = None) -
             minutes=settings.api_access_token_expire_minutes
         )
     to_encode.update({"exp": expire})
+
     encoded_jwt = jwt.encode(
         to_encode, settings.api_secret_key, algorithm=settings.api_algorithm
     )
