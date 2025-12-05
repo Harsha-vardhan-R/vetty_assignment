@@ -1,0 +1,1 @@
+Run `uvicorn app.main:app --port 5000` to start the fastapi backend. 
